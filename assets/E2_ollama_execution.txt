@@ -1,0 +1,19 @@
+Windows PowerShell — Live Local Ollama Verification (2026-12-29 15:48:03 Sri Lanka Standard Time)
+==============================================================================
+PS> ollama --version
+ollama version is 0.40.25
+
+PS> ollama list
+NAME                       ID              SIZE      MODIFIED       
+nomic-embed-text:latest    0a109f422b47    274 MB    12 minutes ago    
+qwen2.5:1.5b               65ec06548149    986 MB    5 months ago
+
+PS> Invoke-RestMethod http://127.0.0.1:11434/api/chat (model=qwen2.5:1.5b)
+HTTP Status  : 200 OK (loopback 127.0.0.1 — offline local execution)
+eval_count   : 10 tokens | total_duration: 6441.0 ms | wall_time: 6.46 s
+Response     : I am running locally via Ollama.
+
+PS> ollama ps
+NAME                       ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+nomic-embed-text:latest    0a109f422b47    389 MB    100% CPU     2048       llamacpp    4 minutes from now    
+qwen2.5:1.5b               65ec06548149    1.2 GB    100% CPU     4096       llamacpp    4 minutes from now
