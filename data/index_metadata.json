@@ -1,0 +1,9 @@
+{
+  "embed_model": "nomic-embed-text",
+  "num_chunks": 69,
+  "embedding_dim": 768,
+  "num_documents": 10,
+  "build_time_sec": 12.193,
+  "built_at_utc": "2026-12-29T10:15:34.890418+00:00",
+  "similarity_metric": "cosine (L2-normalised dot product)"
+}
