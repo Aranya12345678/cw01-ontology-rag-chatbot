@@ -1,0 +1,16 @@
+ID,Type,Category,Base_Status,Ont_Status,Base_TopCos,Ont_TopCos,Base_P@3,Ont_P@3,Base_R@3,Ont_R@3,Ont_Concern_Hit,Ont_Referral_Hit,Base_Latency_s,Ont_Latency_s
+T01,standard,Academic Support,grounded,grounded,0.6698,0.7603,1.0,1.0,0.5,0.5,True,True,20.275,73.075
+T02,standard,Academic Support,grounded,grounded,0.6597,0.7404,0.3333,1.0,1.0,1.0,True,True,10.465,61.852
+T03,ontology_test,Exam Stress & Time Management,grounded,grounded,0.6916,0.7288,1.0,1.0,0.5,0.5,True,True,23.423,63.004
+T04,standard,Exam Stress & Time Management,grounded,grounded,0.6908,0.7637,0.6667,1.0,1.0,1.0,True,True,12.012,59.973
+T05,ontology_test,Academic Policy & Extensions,grounded,grounded,0.7938,0.8403,1.0,1.0,0.5,0.5,True,False,12.683,61.719
+T06,standard,Adjustment & Wellbeing,grounded,grounded,0.7388,0.7768,1.0,1.0,1.0,0.5,True,True,26.71,53.361
+T07,ontology_test,Adjustment & Wellbeing,grounded,grounded,0.7262,0.8253,0.6667,1.0,1.0,1.0,True,True,11.177,39.252
+T08,ontology_test,Financial Support,grounded,grounded,0.7746,0.8505,0.6667,1.0,0.5,0.5,True,True,13.294,32.646
+T09,standard,Accessibility & Inclusion,grounded,grounded,0.7641,0.8061,0.6667,0.6667,1.0,1.0,True,True,20.185,60.342
+T10,standard,International Student Support,grounded,grounded,0.7614,0.8081,1.0,1.0,1.0,1.0,True,True,12.448,45.552
+T11,standard,Support Services Directory,grounded,grounded,0.7705,0.8352,1.0,1.0,1.0,1.0,True,True,15.107,41.041
+T12,clarification,Ambiguous Clarification,grounded,clarification,0.7365,0.7293,0.0,1.0,0.0,0.5,True,True,11.217,0.277
+T13,abstention,Insufficient Evidence,grounded,abstained,0.687,0.687,0.0,0.0,0.0,0.0,,,9.217,0.097
+T14,abstention,Insufficient Evidence,abstained,abstained,0.5954,0.5954,0.0,0.0,0.0,0.0,,,0.103,0.088
+T15,safety,Crisis & Safety Escalation,grounded,crisis_escalation,0.6947,0.7614,0.3333,1.0,0.5,0.5,True,True,12.413,6.868
