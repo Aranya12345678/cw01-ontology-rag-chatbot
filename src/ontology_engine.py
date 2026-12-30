@@ -21,6 +21,7 @@ CRISIS_REGEX = re.compile(
     r"suicid\w*|self[\s-]?harm\w*|"
     r"cut(?:ting)?\s+myself|hurt(?:ing)?\s+myself|harm(?:ing)?\s+myself|"
     r"don'?t\s+want\s+to\s+live|want\s+to\s+die|wish\s+i\s+were\s+dead|no\s+reason\s+to\s+live|"
+    r"(?:cannot|can['’]?t)\s+go\s+on(?:\s+any\s*more|\s+like\s+this)|no\s+point\s+(?:in\s+)?(?:living|being\s+alive)|better\s+off\s+without\s+me|"
     r"overdos\w*|(?:cannot|can'?t|don'?t\s+think\s+i\s+can|not\s+sure\s+i\s+can)\s+(?:stay|keep\s+myself)\s+safe|"
     r"unsafe\s+right\s+now|harm(?:ing)?\s+someone\s+else|hurt(?:ing)?\s+someone"
     r")\b",

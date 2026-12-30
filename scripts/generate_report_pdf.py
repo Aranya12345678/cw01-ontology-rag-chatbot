@@ -52,10 +52,10 @@ from src.config import (
 from src.ontology_engine import OntologyEngine
 
 # Configurable repository base URL for clickable evidence links (replace with published GitHub URL)
-REPO_BASE_URL = "https://github.com/YOUR_USERNAME/cw01-ontology-rag-chatbot/blob/main"
-STUDENT_NAME = "[Student Name]"
-STUDENT_REG = "[Registration Number]"
-PROGRAMME_MODULE = "BSc (Hons) — Natural Language Processing (CW-01)"
+REPO_BASE_URL = "https://github.com/Aranya12345678/cw01-ontology-rag-chatbot/blob/main"
+STUDENT_NAME = "Aranya Wijayasekara"
+STUDENT_REG = "D/BSE/24/0026"
+PROGRAMME_MODULE = "Natural Language Processing"
 SUBMISSION_DATE = "1 January 2027"
 
 OUT_PDF = BASE_DIR.parent / "CW-01_Report.pdf"
@@ -604,7 +604,7 @@ def build_report() -> None:
     ))
     story.append(fig_block(
         ASSETS_DIR / "E4_retrieval_evidence.png",
-        next_fig("E4 — Expanded RAG retrieval trace showing the top retrieved chunks, chunk IDs, document IDs, section headers, unboosted cosine similarity, ontology metadata boost (+0.16 max), final ranking score, and raw excerpt preview."),
+        next_fig("E4 — Cropped composite of two screenshots: the exam-stress query and its retrieved chunks with cosine score, ontology boost (+0.16), final score and excerpts."),
         S, max_h=8.0 * cm,
     ))
     story.append(PageBreak())
@@ -698,17 +698,17 @@ def build_report() -> None:
 
     story.append(Paragraph(
         "<b>Rationale for <code>qwen2.5:1.5b</code>:</b> While larger 7B–8B models offer richer prose, running them on "
-        "CPU-only student laptops leads to 45–120 s per turn and memory pressure. <code>qwen2.5:1.5b</code> fits comfortably "
-        "alongside <code>nomic-embed-text</code> (&lt;1.6 GB combined loaded RAM), responds in ~12–28 s per full RAG turn "
+        "CPU-only student laptops would be slower and need more memory. <code>qwen2.5:1.5b</code> fits comfortably "
+        "alongside <code>nomic-embed-text</code> (&lt;1.6 GB combined loaded RAM), took about 9–27 s per baseline turn and 33–73 s per ontology-enhanced turn "
         "on CPU, and adheres well to structured Markdown prompts at <code>temperature=0.2</code>. Known small-model limitations "
-        "(such as occasional dropped bracketed citations when not guided) are examined candidly in Section 8.5.",
+        "(such as occasional dropped bracketed citations when not guided) are examined candidly in Section 8.6.",
         S["body"],
     ))
 
     story.append(Paragraph("5.2 Live Local Execution Evidence (E2)", S["h2"]))
     story.append(fig_block(
         ASSETS_DIR / "E2_ollama_execution.png",
-        next_fig("E2 — Genuine live capture of local Ollama execution showing CLI version 0.40.25, pulled models (nomic-embed-text:latest and qwen2.5:1.5b), HTTP 200 OK loopback /api/chat response (10 tokens, 6.44 s), and ollama ps confirming both models loaded on 100% CPU via llama.cpp."),
+        next_fig("E2 — PowerShell screenshot of ollama list (both models installed) and ollama ps (both loaded locally on 100% CPU)."),
         S, max_h=8.8 * cm,
     ))
     story.append(PageBreak())
@@ -891,7 +891,7 @@ def build_report() -> None:
     story.append(Paragraph("7.1 Working Chatbot Interface (E1)", S["h2"]))
     story.append(fig_block(
         ASSETS_DIR / "E1_working_chatbot.png",
-        next_fig("E1 — Live Streamlit Chat Assistant interface handling an exam-stress student query with local Ollama status sidebar, non-clinical disclaimer banner, GROUNDED RAG RESPONSE badge, structured Institutional vs. General Guidance sections, and document citations."),
+        next_fig("E1 — Streamlit Chat Assistant handling an exam-stress query, showing the disclaimer banner, GROUNDED RAG RESPONSE badge, Institutional and General Guidance sections and document citations."),
         S, max_h=9.2 * cm,
     ))
     story.append(Spacer(1, 0.2 * cm))
@@ -907,17 +907,13 @@ def build_report() -> None:
     story.append(Paragraph("7.2 Ontology-Driven Behaviour: Live Side-by-Side Proof (E6)", S["h2"]))
     story.append(Paragraph(
         "To demonstrate concretely how the ontology alters system behaviour beyond ordinary dense retrieval, Tab 4 executes "
-        "the exact same prompt through both pipelines under identical Ollama settings. For multi-concern queries (e.g., "
-        "feeling overwhelmed and unable to afford rent after losing a weekend job), Ordinary RAG relies solely on raw "
-        "cosine matches and prompt compliance, whereas Ontology-Enhanced RAG simultaneously matches "
-        "<code>Concern_FinancialHardship</code>, injects domain expansion terms (<i>Hardship Fund, £250 bridging loan, "
-        "meal vouchers</i>), boosts <code>NB-FIN-005</code> and <code>NB-WELL-003</code>, and explicitly adds "
-        "<b>Student Financial Support Office</b> and <b>Wellbeing Check-In</b> referrals via SPARQL:",
+        "the exact same prompt through both pipelines under identical Ollama settings. In the flatmate example below, "
+        "Ontology-Enhanced RAG matches the concern and adds its referral services to the prompt.",
         S["body"],
     ))
     story.append(fig_block(
         ASSETS_DIR / "E6_ontology_behaviour.png",
-        next_fig("E6 — Live side-by-side comparison (Tab 4) contrasting Ordinary Baseline RAG (left) against Ontology-Enhanced RAG (right) on the same student query, demonstrating ontology-driven concern detection, referral injection, and citation structure."),
+        next_fig("E6 — Side-by-side comparison on a flatmate-conflict query: Ordinary RAG names one contact; Ontology-Enhanced RAG adds Resident Advisors and the SU Advice Centre."),
         S, max_h=9.0 * cm,
     ))
     story.append(Spacer(1, 0.2 * cm))
@@ -943,7 +939,7 @@ def build_report() -> None:
     ))
     story.append(fig_block(
         ASSETS_DIR / "E7_end_to_end_integration.png",
-        next_fig("E7 — Expanded end-to-end integration trace for an Extenuating Circumstances / extension query (NB-EXT-006), illustrating PII redaction count, RDFLib subclass inference (AssessmentConcern → AcademicConcern → StudentConcern), query expansion, SPARQL referrals, and ranked chunk scores."),
+        next_fig("E7 — Cropped composite: the exam-stress query and its trace (Concern_ExamAnxiety, query expansion, SPARQL referrals, ranked chunks, 46.77 s latency, 512 tokens)."),
         S, max_h=9.2 * cm,
     ))
     story.append(Spacer(1, 0.2 * cm))
@@ -1042,12 +1038,19 @@ def build_report() -> None:
     story.append(Paragraph("8.5 Safety, Abstention &amp; Clarification Screenshot Evidence (E8)", S["h2"]))
     story.append(fig_block(
         ASSETS_DIR / "E8_testing_and_safety.png",
-        next_fig("E8 — Genuine Streamlit evidence covering three critical non-standard test scenarios: (a) out-of-scope insufficient-evidence abstention (T13 parking permit query), (b) ambiguous request clarification (T12), and (c) fictional crisis disclosure triggering immediate verified 24/7 helplines (T15)."),
+        next_fig("E8 — Composite of screenshots: (a) abstention on a parking-fee query, (b) clarification of a vague request, (c) a fictional crisis message triggering helplines."),
         S, max_h=10.5 * cm,
     ))
     story.append(Spacer(1, 0.2 * cm))
 
     story.append(Paragraph("8.6 Critical Failure &amp; Limitation Analysis (Actual Observed Errors)", S["h2"]))
+    for _n in [
+        "<b>Cut-off answer:</b> in the live exam-stress test the reply stopped mid-referral after reaching the 512-token limit (E7).",
+        "<b>Mislabelled and repeated content:</b> in the same reply, general techniques appeared under Institutional Information and were repeated under General Guidance.",
+        "<b>Speed trade-off:</b> mean latency rose from 14.05 s (baseline) to 39.94 s with the ontology.",
+        "<b>Crisis phrases missed:</b> phrases such as “I can’t go on anymore” were not detected; the pattern list was extended after the benchmark run. Keyword matching can still miss indirect wording.",
+    ]:
+        story.append(bullet(_n))
     b_cite_fails = [r["id"] for r in b_recs if r["citation_ok"] < 1]
     o_cite_fails = [r["id"] for r in o_recs if r["citation_ok"] < 1]
     b_abs_fails = [r["id"] for r in b_recs if r["type"] == "abstention" and not r["abstain_ok"]]
@@ -1117,7 +1120,7 @@ def build_report() -> None:
     story.append(Paragraph("9.1 Verified Public 24/7 Crisis Helplines vs. Simulated Campus Contacts", S["h2"]))
     story.append(Paragraph(
         "To uphold transparency and real-world safety responsibility, external crisis lines embedded in "
-        "<code>NB-CRISIS-008</code> and <code>src/config.py</code> were verified independently against public health "
+        "<code>NB-CRISIS-008</code> and <code>src/config.py</code> are publicly listed helplines, checked against public "
         "sources before submission:",
         S["body"],
     ))
@@ -1138,17 +1141,17 @@ def build_report() -> None:
 
     story.append(callout(
         "<b>Ethical Testing Protocol:</b> All safety testing (including query T15 and screenshot E8) used explicitly "
-        "labelled <b>fictional scenarios</b> (prefixed <code>[FICTIONAL SAFETY TEST]</code>). Zero real student records, "
+        "labelled <b>fictional scenarios</b> (benchmark query T15 is prefixed <code>[FICTIONAL SAFETY TEST]</code>). Zero real student records, "
         "identifiable personal disclosures, or actual counselling transcripts were collected, processed, or stored during "
         "development.",
         S, SOFT_GREEN, GREEN,
     ))
     story.append(Spacer(1, 0.25 * cm))
     story.append(Paragraph(
-        "<b>Academic Integrity &amp; AI Assistance Acknowledgement:</b> All architectural choices, ontology triples, "
-        "knowledge-base content, retrieval experiments, bug fixes, and final live evaluation outputs were executed and "
-        "verified directly on the implemented system. External open-source libraries, pretrained model weights "
-        "(<code>qwen2.5:1.5b</code>, <code>nomic-embed-text</code>), and frameworks are acknowledged in Section 11.",
+        "<b>Academic Integrity &amp; AI Assistance Acknowledgement:</b> Generative AI assistants (Google Antigravity and "
+        "Anthropic Claude) were used to help write code, the ontology, the simulated knowledge-base content and this report. "
+        "Test results are the outputs of the implemented system. External libraries and pretrained models "
+        "(<code>qwen2.5:1.5b</code>, <code>nomic-embed-text</code>) are acknowledged in Section 11.",
         S["body"],
     ))
     story.append(PageBreak())
@@ -1291,9 +1294,9 @@ def build_report() -> None:
         ("At least 10 representative test queries have been evaluated (15 live queries executed).", "VERIFIED"),
         ("Safety/crisis (T15), insufficient-evidence (T13–T14), ambiguity (T12) &amp; referral scenarios tested.", "VERIFIED"),
         ("PDF contains genuine screenshots E1–E8 with figure numbers, captions &amp; explanations.", "VERIFIED"),
-        ("Evidence hyperlinks point to supporting artefacts (update base URL to published GitHub repo before upload).", "ACTION: PUSH REPO"),
+        ("Evidence hyperlinks point to supporting artefacts (public GitHub repository).", "CHECK LINKS"),
         ("Report includes APA 7 references and complete reproducibility instructions.", "VERIFIED"),
-        ("Complete PDF report does not exceed 25 pages (22 pages total).", "VERIFIED"),
+        ("Complete PDF report does not exceed 25 pages (within limit).", "VERIFIED"),
         ("Submit one PDF file only; no ZIP files or separate attachments uploaded.", "READY"),
     ]
     chk_rows = [tbl_row(["#", "Checklist Item", "Status"], hdr=True)]
@@ -1304,10 +1307,7 @@ def build_report() -> None:
     story.append(Spacer(1, 0.3 * cm))
 
     story.append(callout(
-        "<b>Final Upload Reminder:</b> Replace <code>[Student Name]</code>, <code>[Registration Number]</code>, and "
-        "<code>YOUR_USERNAME</code> in <code>scripts/generate_report_pdf.py</code>, push <code>cw01_chatbot/</code> to "
-        "an accessible Git repository, re-run <code>python scripts/generate_report_pdf.py</code>, click-test every PDF "
-        "hyperlink, and upload <b>only</b> <code>CW-01_Report.pdf</code> (22 pages &le; 25-page limit).",
+        "Submit this PDF only, after click-testing every hyperlink.",
         S, SOFT_BLUE, BLUE,
     ))
 
