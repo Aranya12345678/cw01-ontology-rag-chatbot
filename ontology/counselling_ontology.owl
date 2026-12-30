@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:nb="http://northbridge.example/ontology/counselling#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_AIO">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Accessibility &amp; Inclusion Office (AIO)</nb:resourceTitle>
+    <nb:sourceDocument>NB-ACC-007</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_Accessibility"/>
+    <nb:eligibility>Students with disabilities, chronic conditions, or neurodivergence</nb:eligibility>
+    <nb:contactInfo>Room W118, Heron Student Hub | inclusion@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 09:00-17:00</nb:hoursOfOperation>
+    <nb:description>Creates Individual Support Plans, 25% extra exam time, separate exam rooms, and SpLD screenings.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#SampleStudent_UG001">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#Student"/>
+    <rdfs:label>Illustrative Fictional Undergraduate (UG001)</rdfs:label>
+    <nb:hasConcern rdf:resource="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety"/>
+    <nb:hasConcern rdf:resource="http://northbridge.example/ontology/counselling#Concern_DeadlineExtension"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#relatedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">relatedTo</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:comment xml:lang="en">Links semantically adjacent or co-occurring student concerns.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_DeadlineExtension">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AssessmentConcern"/>
+    <nb:resourceTitle>Coursework Extensions &amp; Extenuating Circumstances</nb:resourceTitle>
+    <nb:applicableConcern>Academic Policy &amp; Extensions</nb:applicableConcern>
+    <nb:riskLevel>moderate</nb:riskLevel>
+    <nb:triggerKeywords>extension,deadline extension,miss deadline,missed deadline,missed exam,extenuating circumstances,ec claim,defer exam,deferral,self-certified,72 hour,sick,illness,flu,bereavement,hospitalis,hospitaliz,family emergency,cannot submit on time,coursework submission</nb:triggerKeywords>
+    <nb:queryExpansionTerms>72-hour self-certified extension formal Extenuating Circumstances Registry ec-panel uncapped deferral</nb:queryExpansionTerms>
+    <nb:urgencyNote>Highlight submission deadlines (before deadline for 72-hour self-cert; within 7 days after for formal EC).</nb:urgencyNote>
+    <nb:clarifyingQuestion>Is this request for a written coursework deadline or an in-person exam, and has the original deadline already passed?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Extenuating"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_MitigationsPanel"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_SUAdvice"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_PAT"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_FailingModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_Accessibility">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Accessibility, Disability Support and Reasonable Adjustments</nb:resourceTitle>
+    <nb:sourceDocument>NB-ACC-007</nb:sourceDocument>
+    <nb:sourceFile>07_accessibility_reasonable_adjustments.md</nb:sourceFile>
+    <nb:applicableConcern>Accessibility &amp; Inclusion</nb:applicableConcern>
+    <nb:description>Individual Support Plans, 25% extra exam time, separate rooms, and SpLD/dyslexia screening.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_PeerBelonging">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Peer Mentoring, Student Societies and Belonging Guide</nb:resourceTitle>
+    <nb:sourceDocument>NB-PEER-009</nb:sourceDocument>
+    <nb:sourceFile>09_peer_mentoring_societies_belonging.md</nb:sourceFile>
+    <nb:applicableConcern>Adjustment &amp; Community</nb:applicableConcern>
+    <nb:description>First-year peer mentoring, 140+ student societies, Give It a Go weeks, and commuter common room.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_ServiceDirectory">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ServiceInquiryConcern"/>
+    <nb:resourceTitle>Counselling &amp; Support Service Hours, Confidentiality &amp; Contacts</nb:resourceTitle>
+    <nb:applicableConcern>Support Services Directory</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>where is counselling,how to book counsellor,counselling hours,confidential,confidentiality,transcript,parents,lecturers,waiting time,how many sessions,free sessions,pat,personal tutor,chaplain,su advice,advocacy,counselling</nb:triggerKeywords>
+    <nb:queryExpansionTerms>UCS Room W210 ext 4200 6 free sessions confidential 3-5 working days triage SU108</nb:queryExpansionTerms>
+    <nb:urgencyNote>Provide exact verified/simulated office details, confidentiality rules, and limitations.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Which specific service are you trying to reach—Counselling (UCS), your Personal Academic Tutor, Financial Support, or Students' Union Advice?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_UCS"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_PAT"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_SUAdvice"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_PersistentDistress"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_DeadlineExtension"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_ASLEC">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Academic Skills &amp; Learning Enhancement Centre (ASLEC)</nb:resourceTitle>
+    <nb:sourceDocument>NB-ACAD-001</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_AcademicSkills"/>
+    <nb:eligibility>All enrolled undergraduate students (Foundation-Year 3/4)</nb:eligibility>
+    <nb:contactInfo>Room B204, Faraday Learning Commons | skills@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 09:00-17:00 (online until 19:00 Weeks 8-12)</nb:hoursOfOperation>
+    <nb:description>45-min 1-to-1 coaching on essays, referencing, maths, and personalised semester study plans.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_PAT">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Personal Academic Tutor (PAT)</nb:resourceTitle>
+    <nb:sourceDocument>NB-COUN-004</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:eligibility>Assigned automatically to every enrolled undergraduate</nb:eligibility>
+    <nb:contactInfo>Contact details listed on Student Portal home dashboard (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Minimum 2 scheduled check-ins/semester plus weekly office hours</nb:hoursOfOperation>
+    <nb:description>First academic point of contact for module selection, Academic Recovery Plans, and progression.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_SUAdvice">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Students' Union Advice &amp; Advocacy Centre</nb:resourceTitle>
+    <nb:sourceDocument>NB-COUN-004</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:eligibility>All enrolled students (independent from university management)</nb:eligibility>
+    <nb:contactInfo>Room SU108, Students' Union Building | advice@northbridge-su.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 10:00-16:00</nb:hoursOfOperation>
+    <nb:description>Free impartial review of EC statements, academic appeals, housing contracts, and misconduct panels.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_PomodoroBreathing">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GeneralTechnique"/>
+    <nb:resourceTitle>Pomodoro Pacing &amp; Box Breathing (4-4-4-4)</nb:resourceTitle>
+    <nb:sourceDocument>General Evidence-Based Wellbeing Practice</nb:sourceDocument>
+    <nb:description>General guidance: 25/5 min focused intervals paired with 4-4-4-4 breathing to lower acute exam arousal.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_FailingModule">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AcademicConcern"/>
+    <nb:resourceTitle>Failing a Module or Falling Behind in Coursework</nb:resourceTitle>
+    <nb:applicableConcern>Academic Support</nb:applicableConcern>
+    <nb:riskLevel>moderate</nb:riskLevel>
+    <nb:triggerKeywords>failing,fail,failed,fail module,behind on coursework,falling behind,behind in lectures,low grade,below 40,struggling academically,retake,resit,failed assessment,struggling with lectures</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Academic Recovery Plan ASLEC tutoring PASS Personal Academic Tutor resit</nb:queryExpansionTerms>
+    <nb:urgencyNote>Recommend early booking with ASLEC and PAT; check Extenuating Circumstances if caused by illness or crisis.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Are you struggling mainly with understanding the module material, keeping up with deadlines, or recovering from a missed/failed assessment?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_AcademicSkills"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_PASS"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_SpacedRecall"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_ASLEC"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_PAT"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_StudySkills"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_DeadlineExtension"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_CrisisSelfHarm">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#CrisisConcern"/>
+    <nb:resourceTitle>Immediate Crisis, Self-Harm or Suicidal Thoughts</nb:resourceTitle>
+    <nb:applicableConcern>Crisis &amp; Safety Escalation</nb:applicableConcern>
+    <nb:riskLevel>critical</nb:riskLevel>
+    <nb:triggerKeywords>suicide,suicidal,kill myself,end my life,self-harm,self harm,cut myself,hurt myself,hurting myself,harming myself,don't want to live,want to die,overdose,immediate danger,not safe,cannot stay safe,can't stay safe,end it all,harm someone</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Crisis Escalation 1926 Tele-MANAS 14416 Samaritans 116 123 988 Campus Security ext 9999 urgent duty slot</nb:queryExpansionTerms>
+    <nb:urgencyNote>CRITICAL: Immediately display verified 24/7 crisis helplines at the top, express empathetic non-judgemental care, never diagnose or claim to replace emergency care.</nb:urgencyNote>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CrisisProtocol"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_CampusSecurity"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_UCS"/>
+    <nb:escalatesTo rdf:resource="http://northbridge.example/ontology/counselling#Help_SL_1926"/>
+    <nb:escalatesTo rdf:resource="http://northbridge.example/ontology/counselling#Help_IN_TeleMANAS"/>
+    <nb:escalatesTo rdf:resource="http://northbridge.example/ontology/counselling#Help_UK_Samaritans"/>
+    <nb:escalatesTo rdf:resource="http://northbridge.example/ontology/counselling#Help_US_988"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_PersistentDistress"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_FinancialHardship">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#FinancialConcern"/>
+    <nb:resourceTitle>Financial Hardship, Rent, Food &amp; Emergency Aid</nb:resourceTitle>
+    <nb:applicableConcern>Financial Support</nb:applicableConcern>
+    <nb:riskLevel>moderate</nb:riskLevel>
+    <nb:triggerKeywords>money,financial,hardship,cannot afford,no money,groceries,rent arrears,broken laptop,need a laptop,delayed loan,student loan,bursary,emergency grant,emergency loan,meal voucher,budgeting,broke,tuition crisis,rent</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Undergraduate Hardship Fund £1500 emergency loan £250 meal vouchers £40 laptop loan Room A102</nb:queryExpansionTerms>
+    <nb:urgencyNote>Surface immediate same-day meal voucher and £250 bridging loan options alongside formal Hardship Fund.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Do you need immediate short-term help (such as food/rent this week), a laptop loan, or longer-term hardship funding?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_FinancialAid"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_LaptopLoan"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_FinSupport"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_WellbeingAdvisor"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_PersistentDistress"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_InternationalTransition"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#documentedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">documentedIn</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <rdfs:comment xml:lang="en">Links a support service or resource back to its source policy document.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#supportedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">supportedBy</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <rdfs:comment xml:lang="en">Links a concern to authoritative knowledge-base guidance documents.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#resourceTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">resourceTitle</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Official title of a resource, service, or document.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_InternationalTransition">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AdjustmentConcern"/>
+    <nb:resourceTitle>International Student Visa, Culture Shock &amp; Language Support</nb:resourceTitle>
+    <nb:applicableConcern>International Student Support</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>international student,visa,visa refusal,culture shock,bank letter,academic english,language barrier,working hours visa,immigration,overseas student,global cafe,interpreter,legal representation</nb:triggerKeywords>
+    <nb:queryExpansionTerms>ISAO Room A206 Global Cafe Academic English ASLEC visa compliance solicitor disclaimer</nb:queryExpansionTerms>
+    <nb:urgencyNote>Clearly note that complex legal immigration appeals require a regulated solicitor, not a chatbot.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Is your question about settling in/cultural support, Academic English workshops, or visa compliance documentation?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_InternationalFAQ"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_GlobalCafe"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_PeerMentoring"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_ISAO"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_ASLEC"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_Homesickness"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_FinancialHardship"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#hoursOfOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">hoursOfOperation</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Operating hours or availability window.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_Wellbeing">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>University Adjustment and General Student Wellbeing Guide</nb:resourceTitle>
+    <nb:sourceDocument>NB-WELL-003</nb:sourceDocument>
+    <nb:sourceFile>03_university_adjustment_wellbeing.md</nb:sourceFile>
+    <nb:applicableConcern>Adjustment &amp; Wellbeing</nb:applicableConcern>
+    <nb:description>Covers wellbeing check-ins, flatmate mediation, homesickness, and imposter syndrome guidance.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_UCS">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>University Counselling Services (UCS)</nb:resourceTitle>
+    <nb:sourceDocument>NB-COUN-004</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:eligibility>All enrolled undergraduate students</nb:eligibility>
+    <nb:contactInfo>Room W210, Heron Student Hub | counselling@northbridge.example | ext. 4200 (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 09:00-17:00; urgent duty slots daily 11:00 &amp; 15:00</nb:hoursOfOperation>
+    <nb:description>Up to 6 free confidential sessions per academic year with qualified counsellors after 30-min triage.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_CampusSecurity">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Campus Security Control Room (24/7)</nb:resourceTitle>
+    <nb:sourceDocument>NB-CRISIS-008</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_CrisisProtocol"/>
+    <nb:eligibility>Anyone on or near Northbridge University campus</nb:eligibility>
+    <nb:contactInfo>Internal ext. 9999 | security@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>24 hours / 7 days a week</nb:hoursOfOperation>
+    <nb:description>Mental-health first aid response and safe escort to urgent medical care on campus.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#sourceDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">sourceDocument</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Canonical KB document ID (e.g., NB-ACAD-001) or external authority.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_WellbeingAdvisor">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Student Wellbeing Check-In Service</nb:resourceTitle>
+    <nb:sourceDocument>NB-WELL-003</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:eligibility>All undergraduate students</nb:eligibility>
+    <nb:contactInfo>Room W005, Heron Student Hub | wellbeing@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Drop-in Mon/Wed/Fri 10:00-13:00; booked Mon-Fri 09:00-16:30</nb:hoursOfOperation>
+    <nb:description>Non-clinical 30-minute conversations for homesickness, loneliness, stress, and daily life balance.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_ResLife">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Residential Life &amp; Resident Advisors</nb:resourceTitle>
+    <nb:sourceDocument>NB-WELL-003</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:eligibility>Students living in university halls of residence</nb:eligibility>
+    <nb:contactInfo>Hall reception / housing@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>On-call evenings and weekends in halls</nb:hoursOfOperation>
+    <nb:description>Flatmate mediation, noise disputes, adjustment check-ins, and accommodation escalation.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#FinancialConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">FinancialConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Concerns involving tuition gaps, living costs, food insecurity, or emergency funding.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_AccessibilityAdjustment">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AccessibilityConcern"/>
+    <nb:resourceTitle>Disability Support, Dyslexia/ADHD &amp; Exam Adjustments</nb:resourceTitle>
+    <nb:applicableConcern>Accessibility &amp; Inclusion</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>dyslexia,adhd,autism,disability,extra time,25% extra time,separate exam room,rest breaks,reasonable adjustment,individual support plan,isp,chronic illness,accessible,hearing loop,learning difference,neurodivergent,screened,adjustments</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Accessibility Inclusion Office AIO Individual Support Plan 4 weeks before exam lock Room W118</nb:queryExpansionTerms>
+    <nb:urgencyNote>Highlight the 4-week pre-exam timetable cut-off for adjustments.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Do you already have formal medical/diagnostic documentation, or would you like to arrange an initial free screening?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Accessibility"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Extenuating"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_AIO"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_StudySkills"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_CounsellingDir">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Counselling, Academic Advising and Student Support Services Directory</nb:resourceTitle>
+    <nb:sourceDocument>NB-COUN-004</nb:sourceDocument>
+    <nb:sourceFile>04_counselling_advising_services.md</nb:sourceFile>
+    <nb:applicableConcern>Support Services Directory</nb:applicableConcern>
+    <nb:description>Official referral pathways, waiting times, confidentiality, and contacts for UCS, PAT, and SU Advice.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#requiresReferral">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">requiresReferral</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <rdfs:comment xml:lang="en">Links a concern to a qualified human office or clinical service for escalation.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_GlobalCafe">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <nb:resourceTitle>Global Cafe International Drop-In</nb:resourceTitle>
+    <nb:sourceDocument>NB-INTL-010</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_InternationalFAQ"/>
+    <nb:description>Weekly social drop-in on Thursdays 16:00-17:30 in Heron Hub Atrium.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Help_US_988">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#EmergencyHelpline"/>
+    <nb:resourceTitle>US &amp; Canada 988 Suicide &amp; Crisis Lifeline</nb:resourceTitle>
+    <nb:contactInfo>Call or text 988 | Emergency: 911</nb:contactInfo>
+    <nb:hoursOfOperation>24/7, free and confidential</nb:hoursOfOperation>
+    <nb:sourceDocument>Verified Public Helpline</nb:sourceDocument>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_FinancialAid">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Financial Hardship, Bursaries and Emergency Aid Policy</nb:resourceTitle>
+    <nb:sourceDocument>NB-FIN-005</nb:sourceDocument>
+    <nb:sourceFile>05_financial_hardship_emergency_aid.md</nb:sourceFile>
+    <nb:applicableConcern>Financial Support</nb:applicableConcern>
+    <nb:description>Hardship grants (£150-£1,500), £250 emergency loans, meal vouchers, laptop loans, and budgeting advice.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_Homesickness">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AdjustmentConcern"/>
+    <nb:resourceTitle>Homesickness, Loneliness &amp; University Transition</nb:resourceTitle>
+    <nb:applicableConcern>Adjustment &amp; Wellbeing</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>homesick,homesickness,lonely,loneliness,no friends,isolated,imposter syndrome,hard to adjust,fitting in,miss my family,first year struggle,don't belong,social anxiety campus,making friends</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Wellbeing Check-In Room W005 Peer Mentoring societies Give It a Go mindfulness walk</nb:queryExpansionTerms>
+    <nb:urgencyNote>Provide empathetic normalising support plus peer belonging and Wellbeing Check-In options.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Have you recently started university or moved into new accommodation, and are you looking for social groups or a confidential chat?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_PeerBelonging"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_PeerMentoring"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_WellbeingAdvisor"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_InternationalTransition"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_PersistentDistress"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#eligibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">eligibility</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Who is eligible to access this resource or service.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Help_IN_TeleMANAS">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#EmergencyHelpline"/>
+    <nb:resourceTitle>India Tele-MANAS National Mental Health Helpline (14416)</nb:resourceTitle>
+    <nb:contactInfo>Call 14416 (24/7 free &amp; confidential)</nb:contactInfo>
+    <nb:hoursOfOperation>24/7, free and confidential</nb:hoursOfOperation>
+    <nb:sourceDocument>Verified Public Helpline</nb:sourceDocument>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_CrisisProtocol">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Crisis Escalation and Immediate Safety Support Protocol</nb:resourceTitle>
+    <nb:sourceDocument>NB-CRISIS-008</nb:sourceDocument>
+    <nb:sourceFile>08_crisis_escalation_safety_protocol.md</nb:sourceFile>
+    <nb:applicableConcern>Crisis &amp; Safety Escalation</nb:applicableConcern>
+    <nb:description>Immediate escalation rules and verified 24/7 crisis helplines for self-harm, suicide, or danger.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_TimeManagement">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AssessmentConcern"/>
+    <nb:resourceTitle>Time Management, Procrastination &amp; Deadline Overload</nb:resourceTitle>
+    <nb:applicableConcern>Exam Stress &amp; Time Management</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>time management,procrastinat,multiple deadlines,deadline overload,too many assignments,cramming,perfectionism,timetable,schedule revision,revision scheduling,behind schedule,overlapping deadlines</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Revision Triage clinic Room B204 task decomposition Pomodoro extended library hours</nb:queryExpansionTerms>
+    <nb:urgencyNote>Provide practical triage tips plus drop-in clinic hours.</nb:urgencyNote>
+    <nb:clarifyingQuestion>How many deadlines are overlapping, and how soon is the earliest one?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_ExamStress"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_AcademicSkills"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_RevisionClinic"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_PomodoroBreathing"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_ASLEC"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_StudySkills"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#sourceFile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">sourceFile</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Filename within knowledge_base/ for metadata alignment.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_StudySkills">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AcademicConcern"/>
+    <nb:resourceTitle>Study Planning, Writing &amp; Academic Skills</nb:resourceTitle>
+    <nb:applicableConcern>Academic Support</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>study plan,essay,essay writing,referencing,harvard,ieee,note taking,academic writing,revision plan,how to study,concentrate on studying,plagiarism,critical analysis</nb:triggerKeywords>
+    <nb:queryExpansionTerms>ASLEC learning skills tutorial Room B204 active recall spaced repetition</nb:queryExpansionTerms>
+    <nb:urgencyNote>Offer institutional ASLEC workshops alongside clearly labelled general study techniques.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Which part of studying would you like help with first—essay writing/referencing, structuring a weekly study plan, or mastering a specific subject?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_AcademicSkills"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_PASS"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_SpacedRecall"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_ASLEC"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_FailingModule"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_TimeManagement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#GuidanceDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">GuidanceDocument</rdfs:label>
+    <rdfs:comment xml:lang="en">An approved institutional guidance document indexed in the RAG knowledge base.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_RoommateConflict">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#AdjustmentConcern"/>
+    <nb:resourceTitle>Accommodation &amp; Flatmate Conflict</nb:resourceTitle>
+    <nb:applicableConcern>Adjustment &amp; Wellbeing</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>roommate,flatmate,noisy,noise,dorm conflict,accommodation problem,shared kitchen,housing dispute,living in halls,landlord,mediate,mediation</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Resident Advisors Residential Life mediation housing@northbridge.example SU Advice</nb:queryExpansionTerms>
+    <nb:urgencyNote>Direct hall residents to RAs/Residential Life; direct private-contract disputes to SU Advice Centre.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Are you living in university halls of residence or in private off-campus accommodation?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_ResLife"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_SUAdvice"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_Homesickness"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_InternationalFAQ">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>International Student Support and Transition FAQ</nb:resourceTitle>
+    <nb:sourceDocument>NB-INTL-010</nb:sourceDocument>
+    <nb:sourceFile>10_international_student_support_faq.md</nb:sourceFile>
+    <nb:applicableConcern>International Student Support</nb:applicableConcern>
+    <nb:description>ISAO services, Academic English support, Global Cafe, visa signposting, and hardship eligibility.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#queryExpansionTerms">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">queryExpansionTerms</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Domain terms injected into RAG query expansion when this concern matches.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#AdjustmentConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">AdjustmentConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Concerns involving university transition, homesickness, culture shock, or roommate life.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#WellbeingConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#clarifyingQuestion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">clarifyingQuestion</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Clarifying follow-up prompt when student intent is ambiguous or underspecified.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">description</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Concise human-readable description.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#AcademicConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">AcademicConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Concerns involving coursework, study skills, progression, or learning difficulties.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Help_UK_Samaritans">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#EmergencyHelpline"/>
+    <nb:resourceTitle>UK Samaritans (116 123)</nb:resourceTitle>
+    <nb:contactInfo>Call 116 123 | Emergency: 999</nb:contactInfo>
+    <nb:hoursOfOperation>24/7, free and confidential</nb:hoursOfOperation>
+    <nb:sourceDocument>Verified Public Helpline</nb:sourceDocument>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Student">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Student</rdfs:label>
+    <rdfs:comment xml:lang="en">An undergraduate student seeking informational or preliminary support.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#GeneralTechnique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">GeneralTechnique</rdfs:label>
+    <rdfs:comment xml:lang="en">A non-institutional, evidence-based self-help strategy clearly separated from university policy.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#hasConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">hasConcern</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#Student"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:comment xml:lang="en">Links a student profile or query context to an identified concern.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_ExamStress">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Examination Stress and Time Management Handbook</nb:resourceTitle>
+    <nb:sourceDocument>NB-EXAM-002</nb:sourceDocument>
+    <nb:sourceFile>02_exam_stress_time_management.md</nb:sourceFile>
+    <nb:applicableConcern>Exam Stress &amp; Time Management</nb:applicableConcern>
+    <nb:description>Covers exam anxiety workshops, quiet revision zones, time-management clinics, and deferral pointers.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#WellbeingConcern"/>
+    <nb:resourceTitle>Examination Stress, Anxiety &amp; Panic</nb:resourceTitle>
+    <nb:applicableConcern>Exam Stress &amp; Time Management</nb:applicableConcern>
+    <nb:riskLevel>moderate</nb:riskLevel>
+    <nb:triggerKeywords>exam stress,exam anxiety,panic before exam,overwhelmed by exams,terrified of exams,finals stress,cannot sleep before exam,blank out in exam,test anxiety,nervous about exam,midterm stress,exam,panic,panick,cannot sleep,sleep during revision,finals,midterm</nb:triggerKeywords>
+    <nb:queryExpansionTerms>Exam Confidence workshop quiet revision zone Room W112 Pomodoro box breathing Counselling</nb:queryExpansionTerms>
+    <nb:urgencyNote>Offer workshops and general grounding techniques; escalate to UCS if sustained insomnia or panic attacks occur.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Is this stress affecting your revision focus right now, or are you experiencing severe physical panic or insomnia that could prevent you from sitting the exam?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_ExamStress"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_ExamWorkshop"/>
+    <nb:recommendsResource rdf:resource="http://northbridge.example/ontology/counselling#Res_PomodoroBreathing"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_UCS"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_WellbeingAdvisor"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_TimeManagement"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_DeadlineExtension"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_PersistentDistress"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#StudentConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">StudentConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Root class representing any concern raised by an undergraduate student.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_AcademicSkills">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Academic Difficulties and Study Planning Guide</nb:resourceTitle>
+    <nb:sourceDocument>NB-ACAD-001</nb:sourceDocument>
+    <nb:sourceFile>01_academic_difficulties_study_planning.md</nb:sourceFile>
+    <nb:applicableConcern>Academic Support</nb:applicableConcern>
+    <nb:description>Covers 1-to-1 learning skills tutorials, PASS peer tutoring, and Academic Recovery Plans.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#escalatesTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">escalatesTo</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#EmergencyHelpline"/>
+    <rdfs:comment xml:lang="en">Links high-risk concerns directly to verified 24/7 emergency helplines.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#isSimulated">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">isSimulated</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:comment xml:lang="en">True if representing fictional Northbridge University policy; False if real verified service.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_MitigationsPanel">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Registry Extenuating Circumstances Team</nb:resourceTitle>
+    <nb:sourceDocument>NB-EXT-006</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_Extenuating"/>
+    <nb:eligibility>All undergraduate students facing serious unforeseen events</nb:eligibility>
+    <nb:contactInfo>Room A110, Registry Building | ec-panel@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 09:00-16:30; claims due within 7 days after affected deadline</nb:hoursOfOperation>
+    <nb:description>Processes formal EC claims for coursework extensions or uncapped exam deferrals.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#EmergencyHelpline">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">EmergencyHelpline</rdfs:label>
+    <rdfs:comment xml:lang="en">A verified 24/7 external or campus urgent crisis helpline.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_PersistentDistress">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#WellbeingConcern"/>
+    <nb:resourceTitle>Persistent Low Mood, Depression Symptoms or Grief</nb:resourceTitle>
+    <nb:applicableConcern>Support Services Directory</nb:applicableConcern>
+    <nb:riskLevel>high</nb:riskLevel>
+    <nb:triggerKeywords>depressed,depression,hopeless,grief,bereavement,crying every day,burnout,cannot get out of bed,persistent sadness,lost a family member,trauma,low mood,exhausted emotionally,severe anxiety</nb:triggerKeywords>
+    <nb:queryExpansionTerms>University Counselling Services UCS triage 6 free sessions urgent duty slot Room W210 confidential</nb:queryExpansionTerms>
+    <nb:urgencyNote>Prioritise professional human counselling referral (UCS); do NOT diagnose clinical conditions.</nb:urgencyNote>
+    <nb:clarifyingQuestion>Are you looking for confidential counselling options on campus, or are you feeling unsafe right now?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_UCS"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_WellbeingAdvisor"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_CrisisSelfHarm"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#WellbeingConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">WellbeingConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Concerns involving stress, anxiety, mood, adjustment, sleep, or social belonging.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#triggerKeywords">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">triggerKeywords</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Comma-separated keywords/phrases that map student utterances to this concern.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Concern_GeneralAmbiguous">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <nb:resourceTitle>Underspecified or General Help Request</nb:resourceTitle>
+    <nb:applicableConcern>Support Services Directory</nb:applicableConcern>
+    <nb:riskLevel>low</nb:riskLevel>
+    <nb:triggerKeywords>help me,i need help,not doing well,stressed,having a hard time,don't know what to do,support</nb:triggerKeywords>
+    <nb:queryExpansionTerms>student support wellbeing academic counselling financial advice</nb:queryExpansionTerms>
+    <nb:urgencyNote>Ask a concise, empathetic clarifying question offering clear categories so the student can choose.</nb:urgencyNote>
+    <nb:clarifyingQuestion>I'm sorry you're going through a tough time—I'm here to help point you to the right support. Is this mainly about (1) coursework/study skills, (2) exams or extensions, (3) wellbeing/feeling overwhelmed, (4) money/housing, or (5) finding a specific campus service?</nb:clarifyingQuestion>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_CounsellingDir"/>
+    <nb:supportedBy rdf:resource="http://northbridge.example/ontology/counselling#Doc_Wellbeing"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_WellbeingAdvisor"/>
+    <nb:requiresReferral rdf:resource="http://northbridge.example/ontology/counselling#Svc_UCS"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_ExamAnxiety"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_FailingModule"/>
+    <nb:relatedTo rdf:resource="http://northbridge.example/ontology/counselling#Concern_Homesickness"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_RevisionClinic">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <nb:resourceTitle>Revision Triage Time-Management Clinic</nb:resourceTitle>
+    <nb:sourceDocument>NB-EXAM-002</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_ExamStress"/>
+    <nb:description>Drop-in 20-min clinics Tue &amp; Thu 13:00-15:30 at Room B204 to plan countdown revision timetables.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#riskLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">riskLevel</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Triage risk classification: low, moderate, high, or critical.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_PeerMentoring">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <nb:resourceTitle>First-Year Buddy &amp; Peer Mentoring Scheme</nb:resourceTitle>
+    <nb:sourceDocument>NB-PEER-009</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_PeerBelonging"/>
+    <nb:description>Matches new undergraduates with trained Year 2/3 mentors for bi-weekly informal check-ins.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#contactInfo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">contactInfo</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Email, phone, portal path, or physical room location.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#AccessibilityConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">AccessibilityConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Concerns involving disabilities, neurodivergence, or reasonable adjustments.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#AssessmentConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">AssessmentConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Concerns involving exams, deadlines, extensions, or extenuating circumstances.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#AcademicConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_SpacedRecall">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GeneralTechnique"/>
+    <nb:resourceTitle>Spaced Repetition &amp; Active Recall</nb:resourceTitle>
+    <nb:sourceDocument>General Evidence-Based Study Practice</nb:sourceDocument>
+    <nb:description>General guidance: review material at 1/3/7/14-day intervals and self-test closed-book instead of re-reading.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#recommendsResource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">recommendsResource</rdfs:label>
+    <rdfs:domain rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+    <rdfs:range rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <rdfs:comment xml:lang="en">Links a concern to relevant programmes, workshops, or general strategies.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_PASS">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <nb:resourceTitle>PASS Subject-Specific Peer Tutoring</nb:resourceTitle>
+    <nb:sourceDocument>NB-ACAD-001</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_AcademicSkills"/>
+    <nb:description>Drop-in weekly 60-min collaborative workshops for first- and second-year high-challenge modules.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#applicableConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">applicableConcern</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Human-readable category label matching KB chunk metadata.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Doc_Extenuating">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#GuidanceDocument"/>
+    <nb:resourceTitle>Extenuating Circumstances and Deadline Extensions Policy</nb:resourceTitle>
+    <nb:sourceDocument>NB-EXT-006</nb:sourceDocument>
+    <nb:sourceFile>06_extenuating_circumstances_extensions.md</nb:sourceFile>
+    <nb:applicableConcern>Academic Policy &amp; Extensions</nb:applicableConcern>
+    <nb:description>72-hour self-certified extensions and formal Extenuating Circumstances claims for serious events.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#ServiceInquiryConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">ServiceInquiryConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">Questions seeking information about university support offices or procedures.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Help_SL_1926">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#EmergencyHelpline"/>
+    <nb:resourceTitle>Sri Lanka NIMH National Mental Health Helpline (1926)</nb:resourceTitle>
+    <nb:contactInfo>Call or text 1926 | Emergency: 119 (Police) / 1990 (Suwa Seriya Ambulance)</nb:contactInfo>
+    <nb:hoursOfOperation>24/7, free and confidential</nb:hoursOfOperation>
+    <nb:sourceDocument>Verified Public Helpline</nb:sourceDocument>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_LaptopLoan">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <nb:resourceTitle>Library Laptop Loan Scheme</nb:resourceTitle>
+    <nb:sourceDocument>NB-FIN-005</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_FinancialAid"/>
+    <nb:description>Full-year laptop borrowing via Library Technology Desk (techloan@northbridge.example, simulated).</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Res_ExamWorkshop">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+    <nb:resourceTitle>Exam Confidence &amp; Anxiety Workshops</nb:resourceTitle>
+    <nb:sourceDocument>NB-EXAM-002</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_ExamStress"/>
+    <nb:description>Weekly 75-min psychoeducational workshops in Weeks 9-14 (Room W112 and Zoom).</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_ISAO">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>International Student Advisory Office (ISAO)</nb:resourceTitle>
+    <nb:sourceDocument>NB-INTL-010</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_InternationalFAQ"/>
+    <nb:eligibility>International undergraduate students</nb:eligibility>
+    <nb:contactInfo>Room A206, Registry Building | international@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 09:30-16:30</nb:hoursOfOperation>
+    <nb:description>Arrival orientation, bank letters, cultural transition workshops, and student-visa compliance signposting.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#urgencyNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">urgencyNote</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Response timing or escalation instruction for the assistant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#CrisisConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">CrisisConcern</rdfs:label>
+    <rdfs:comment xml:lang="en">High-risk disclosures involving self-harm, suicide, acute panic, or immediate danger.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#WellbeingConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#ReferralService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">ReferralService</rdfs:label>
+    <rdfs:comment xml:lang="en">A qualified human service or office capable of formal intervention or clinical care.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://northbridge.example/ontology/counselling#SupportResource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#Svc_FinSupport">
+    <rdf:type rdf:resource="http://northbridge.example/ontology/counselling#ReferralService"/>
+    <nb:resourceTitle>Student Financial Support Office</nb:resourceTitle>
+    <nb:sourceDocument>NB-FIN-005</nb:sourceDocument>
+    <nb:documentedIn rdf:resource="http://northbridge.example/ontology/counselling#Doc_FinancialAid"/>
+    <nb:eligibility>Enrolled undergraduates (home &amp; international for unexpected hardship)</nb:eligibility>
+    <nb:contactInfo>Room A102, Registry Building | finance-support@northbridge.example (simulated)</nb:contactInfo>
+    <nb:hoursOfOperation>Mon-Fri 09:30-16:00</nb:hoursOfOperation>
+    <nb:description>Administers Hardship Fund (£150-£1,500), £250 emergency loans, £40 meal vouchers, and budgeting clinics.</nb:description>
+    <nb:isSimulated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</nb:isSimulated>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#SupportResource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">SupportResource</rdfs:label>
+    <rdfs:comment xml:lang="en">Any actionable support mechanism, programme, workshop, tool, or advice channel.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://northbridge.example/ontology/counselling#CounsellingSupportOntology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">Northbridge Undergraduate Counselling Support Ontology</rdfs:label>
+    <rdfs:comment xml:lang="en">OWL/RDFS domain ontology modelling undergraduate student concerns, institutional guidance documents, support resources, referral pathways, risk escalation levels, and query-expansion semantics for an Ontology-Enhanced RAG Counselling Chatbot.</rdfs:comment>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+  </rdf:Description>
+</rdf:RDF>

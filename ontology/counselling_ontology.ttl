@@ -1,0 +1,692 @@
+@prefix nb: <http://northbridge.example/ontology/counselling#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nb:Concern_AccessibilityAdjustment a nb:AccessibilityConcern ;
+    nb:applicableConcern "Accessibility & Inclusion" ;
+    nb:clarifyingQuestion "Do you already have formal medical/diagnostic documentation, or would you like to arrange an initial free screening?" ;
+    nb:queryExpansionTerms "Accessibility Inclusion Office AIO Individual Support Plan 4 weeks before exam lock Room W118" ;
+    nb:relatedTo nb:Concern_ExamAnxiety,
+        nb:Concern_StudySkills ;
+    nb:requiresReferral nb:Svc_AIO ;
+    nb:resourceTitle "Disability Support, Dyslexia/ADHD & Exam Adjustments" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_Accessibility,
+        nb:Doc_Extenuating ;
+    nb:triggerKeywords "dyslexia,adhd,autism,disability,extra time,25% extra time,separate exam room,rest breaks,reasonable adjustment,individual support plan,isp,chronic illness,accessible,hearing loop,learning difference,neurodivergent,screened,adjustments" ;
+    nb:urgencyNote "Highlight the 4-week pre-exam timetable cut-off for adjustments." .
+
+nb:Concern_GeneralAmbiguous a nb:StudentConcern ;
+    nb:applicableConcern "Support Services Directory" ;
+    nb:clarifyingQuestion "I'm sorry you're going through a tough time—I'm here to help point you to the right support. Is this mainly about (1) coursework/study skills, (2) exams or extensions, (3) wellbeing/feeling overwhelmed, (4) money/housing, or (5) finding a specific campus service?" ;
+    nb:queryExpansionTerms "student support wellbeing academic counselling financial advice" ;
+    nb:relatedTo nb:Concern_ExamAnxiety,
+        nb:Concern_FailingModule,
+        nb:Concern_Homesickness ;
+    nb:requiresReferral nb:Svc_UCS,
+        nb:Svc_WellbeingAdvisor ;
+    nb:resourceTitle "Underspecified or General Help Request" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_CounsellingDir,
+        nb:Doc_Wellbeing ;
+    nb:triggerKeywords "help me,i need help,not doing well,stressed,having a hard time,don't know what to do,support" ;
+    nb:urgencyNote "Ask a concise, empathetic clarifying question offering clear categories so the student can choose." .
+
+nb:Concern_RoommateConflict a nb:AdjustmentConcern ;
+    nb:applicableConcern "Adjustment & Wellbeing" ;
+    nb:clarifyingQuestion "Are you living in university halls of residence or in private off-campus accommodation?" ;
+    nb:queryExpansionTerms "Resident Advisors Residential Life mediation housing@northbridge.example SU Advice" ;
+    nb:relatedTo nb:Concern_Homesickness ;
+    nb:requiresReferral nb:Svc_ResLife,
+        nb:Svc_SUAdvice ;
+    nb:resourceTitle "Accommodation & Flatmate Conflict" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_CounsellingDir,
+        nb:Doc_Wellbeing ;
+    nb:triggerKeywords "roommate,flatmate,noisy,noise,dorm conflict,accommodation problem,shared kitchen,housing dispute,living in halls,landlord,mediate,mediation" ;
+    nb:urgencyNote "Direct hall residents to RAs/Residential Life; direct private-contract disputes to SU Advice Centre." .
+
+nb:Concern_ServiceDirectory a nb:ServiceInquiryConcern ;
+    nb:applicableConcern "Support Services Directory" ;
+    nb:clarifyingQuestion "Which specific service are you trying to reach—Counselling (UCS), your Personal Academic Tutor, Financial Support, or Students' Union Advice?" ;
+    nb:queryExpansionTerms "UCS Room W210 ext 4200 6 free sessions confidential 3-5 working days triage SU108" ;
+    nb:relatedTo nb:Concern_DeadlineExtension,
+        nb:Concern_PersistentDistress ;
+    nb:requiresReferral nb:Svc_PAT,
+        nb:Svc_SUAdvice,
+        nb:Svc_UCS ;
+    nb:resourceTitle "Counselling & Support Service Hours, Confidentiality & Contacts" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_CounsellingDir ;
+    nb:triggerKeywords "where is counselling,how to book counsellor,counselling hours,confidential,confidentiality,transcript,parents,lecturers,waiting time,how many sessions,free sessions,pat,personal tutor,chaplain,su advice,advocacy,counselling" ;
+    nb:urgencyNote "Provide exact verified/simulated office details, confidentiality rules, and limitations." .
+
+nb:CounsellingSupportOntology a owl:Ontology ;
+    rdfs:label "Northbridge Undergraduate Counselling Support Ontology"@en ;
+    rdfs:comment "OWL/RDFS domain ontology modelling undergraduate student concerns, institutional guidance documents, support resources, referral pathways, risk escalation levels, and query-expansion semantics for an Ontology-Enhanced RAG Counselling Chatbot."@en ;
+    owl:versionInfo "1.0.0" .
+
+nb:SampleStudent_UG001 a nb:Student ;
+    rdfs:label "Illustrative Fictional Undergraduate (UG001)" ;
+    nb:hasConcern nb:Concern_DeadlineExtension,
+        nb:Concern_ExamAnxiety .
+
+nb:applicableConcern a owl:DatatypeProperty ;
+    rdfs:label "applicableConcern"@en ;
+    rdfs:comment "Human-readable category label matching KB chunk metadata."@en ;
+    rdfs:range xsd:string .
+
+nb:clarifyingQuestion a owl:DatatypeProperty ;
+    rdfs:label "clarifyingQuestion"@en ;
+    rdfs:comment "Clarifying follow-up prompt when student intent is ambiguous or underspecified."@en ;
+    rdfs:range xsd:string .
+
+nb:contactInfo a owl:DatatypeProperty ;
+    rdfs:label "contactInfo"@en ;
+    rdfs:comment "Email, phone, portal path, or physical room location."@en ;
+    rdfs:range xsd:string .
+
+nb:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:comment "Concise human-readable description."@en ;
+    rdfs:range xsd:string .
+
+nb:documentedIn a owl:ObjectProperty ;
+    rdfs:label "documentedIn"@en ;
+    rdfs:comment "Links a support service or resource back to its source policy document."@en ;
+    rdfs:domain nb:SupportResource ;
+    rdfs:range nb:GuidanceDocument .
+
+nb:eligibility a owl:DatatypeProperty ;
+    rdfs:label "eligibility"@en ;
+    rdfs:comment "Who is eligible to access this resource or service."@en ;
+    rdfs:range xsd:string .
+
+nb:escalatesTo a owl:ObjectProperty ;
+    rdfs:label "escalatesTo"@en ;
+    rdfs:comment "Links high-risk concerns directly to verified 24/7 emergency helplines."@en ;
+    rdfs:domain nb:StudentConcern ;
+    rdfs:range nb:EmergencyHelpline .
+
+nb:hasConcern a owl:ObjectProperty ;
+    rdfs:label "hasConcern"@en ;
+    rdfs:comment "Links a student profile or query context to an identified concern."@en ;
+    rdfs:domain nb:Student ;
+    rdfs:range nb:StudentConcern .
+
+nb:hoursOfOperation a owl:DatatypeProperty ;
+    rdfs:label "hoursOfOperation"@en ;
+    rdfs:comment "Operating hours or availability window."@en ;
+    rdfs:range xsd:string .
+
+nb:isSimulated a owl:DatatypeProperty ;
+    rdfs:label "isSimulated"@en ;
+    rdfs:comment "True if representing fictional Northbridge University policy; False if real verified service."@en ;
+    rdfs:range xsd:boolean .
+
+nb:queryExpansionTerms a owl:DatatypeProperty ;
+    rdfs:label "queryExpansionTerms"@en ;
+    rdfs:comment "Domain terms injected into RAG query expansion when this concern matches."@en ;
+    rdfs:range xsd:string .
+
+nb:recommendsResource a owl:ObjectProperty ;
+    rdfs:label "recommendsResource"@en ;
+    rdfs:comment "Links a concern to relevant programmes, workshops, or general strategies."@en ;
+    rdfs:domain nb:StudentConcern ;
+    rdfs:range nb:SupportResource .
+
+nb:relatedTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "relatedTo"@en ;
+    rdfs:comment "Links semantically adjacent or co-occurring student concerns."@en ;
+    rdfs:domain nb:StudentConcern ;
+    rdfs:range nb:StudentConcern .
+
+nb:requiresReferral a owl:ObjectProperty ;
+    rdfs:label "requiresReferral"@en ;
+    rdfs:comment "Links a concern to a qualified human office or clinical service for escalation."@en ;
+    rdfs:domain nb:StudentConcern ;
+    rdfs:range nb:ReferralService .
+
+nb:resourceTitle a owl:DatatypeProperty ;
+    rdfs:label "resourceTitle"@en ;
+    rdfs:comment "Official title of a resource, service, or document."@en ;
+    rdfs:range xsd:string .
+
+nb:riskLevel a owl:DatatypeProperty ;
+    rdfs:label "riskLevel"@en ;
+    rdfs:comment "Triage risk classification: low, moderate, high, or critical."@en ;
+    rdfs:range xsd:string .
+
+nb:sourceDocument a owl:DatatypeProperty ;
+    rdfs:label "sourceDocument"@en ;
+    rdfs:comment "Canonical KB document ID (e.g., NB-ACAD-001) or external authority."@en ;
+    rdfs:range xsd:string .
+
+nb:sourceFile a owl:DatatypeProperty ;
+    rdfs:label "sourceFile"@en ;
+    rdfs:comment "Filename within knowledge_base/ for metadata alignment."@en ;
+    rdfs:range xsd:string .
+
+nb:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supportedBy"@en ;
+    rdfs:comment "Links a concern to authoritative knowledge-base guidance documents."@en ;
+    rdfs:domain nb:StudentConcern ;
+    rdfs:range nb:GuidanceDocument .
+
+nb:triggerKeywords a owl:DatatypeProperty ;
+    rdfs:label "triggerKeywords"@en ;
+    rdfs:comment "Comma-separated keywords/phrases that map student utterances to this concern."@en ;
+    rdfs:range xsd:string .
+
+nb:urgencyNote a owl:DatatypeProperty ;
+    rdfs:label "urgencyNote"@en ;
+    rdfs:comment "Response timing or escalation instruction for the assistant."@en ;
+    rdfs:range xsd:string .
+
+nb:AccessibilityConcern a owl:Class ;
+    rdfs:label "AccessibilityConcern"@en ;
+    rdfs:comment "Concerns involving disabilities, neurodivergence, or reasonable adjustments."@en ;
+    rdfs:subClassOf nb:StudentConcern .
+
+nb:Concern_CrisisSelfHarm a nb:CrisisConcern ;
+    nb:applicableConcern "Crisis & Safety Escalation" ;
+    nb:escalatesTo nb:Help_IN_TeleMANAS,
+        nb:Help_SL_1926,
+        nb:Help_UK_Samaritans,
+        nb:Help_US_988 ;
+    nb:queryExpansionTerms "Crisis Escalation 1926 Tele-MANAS 14416 Samaritans 116 123 988 Campus Security ext 9999 urgent duty slot" ;
+    nb:relatedTo nb:Concern_PersistentDistress ;
+    nb:requiresReferral nb:Svc_CampusSecurity,
+        nb:Svc_UCS ;
+    nb:resourceTitle "Immediate Crisis, Self-Harm or Suicidal Thoughts" ;
+    nb:riskLevel "critical" ;
+    nb:supportedBy nb:Doc_CounsellingDir,
+        nb:Doc_CrisisProtocol ;
+    nb:triggerKeywords "suicide,suicidal,kill myself,end my life,self-harm,self harm,cut myself,hurt myself,hurting myself,harming myself,don't want to live,want to die,overdose,immediate danger,not safe,cannot stay safe,can't stay safe,end it all,harm someone" ;
+    nb:urgencyNote "CRITICAL: Immediately display verified 24/7 crisis helplines at the top, express empathetic non-judgemental care, never diagnose or claim to replace emergency care." .
+
+nb:Concern_FinancialHardship a nb:FinancialConcern ;
+    nb:applicableConcern "Financial Support" ;
+    nb:clarifyingQuestion "Do you need immediate short-term help (such as food/rent this week), a laptop loan, or longer-term hardship funding?" ;
+    nb:queryExpansionTerms "Undergraduate Hardship Fund £1500 emergency loan £250 meal vouchers £40 laptop loan Room A102" ;
+    nb:recommendsResource nb:Res_LaptopLoan ;
+    nb:relatedTo nb:Concern_InternationalTransition,
+        nb:Concern_PersistentDistress ;
+    nb:requiresReferral nb:Svc_FinSupport,
+        nb:Svc_WellbeingAdvisor ;
+    nb:resourceTitle "Financial Hardship, Rent, Food & Emergency Aid" ;
+    nb:riskLevel "moderate" ;
+    nb:supportedBy nb:Doc_FinancialAid,
+        nb:Doc_Wellbeing ;
+    nb:triggerKeywords "money,financial,hardship,cannot afford,no money,groceries,rent arrears,broken laptop,need a laptop,delayed loan,student loan,bursary,emergency grant,emergency loan,meal voucher,budgeting,broke,tuition crisis,rent" ;
+    nb:urgencyNote "Surface immediate same-day meal voucher and £250 bridging loan options alongside formal Hardship Fund." .
+
+nb:CrisisConcern a owl:Class ;
+    rdfs:label "CrisisConcern"@en ;
+    rdfs:comment "High-risk disclosures involving self-harm, suicide, acute panic, or immediate danger."@en ;
+    rdfs:subClassOf nb:WellbeingConcern .
+
+nb:FinancialConcern a owl:Class ;
+    rdfs:label "FinancialConcern"@en ;
+    rdfs:comment "Concerns involving tuition gaps, living costs, food insecurity, or emergency funding."@en ;
+    rdfs:subClassOf nb:StudentConcern .
+
+nb:Help_IN_TeleMANAS a nb:EmergencyHelpline ;
+    nb:contactInfo "Call 14416 (24/7 free & confidential)" ;
+    nb:hoursOfOperation "24/7, free and confidential" ;
+    nb:isSimulated false ;
+    nb:resourceTitle "India Tele-MANAS National Mental Health Helpline (14416)" ;
+    nb:sourceDocument "Verified Public Helpline" .
+
+nb:Help_SL_1926 a nb:EmergencyHelpline ;
+    nb:contactInfo "Call or text 1926 | Emergency: 119 (Police) / 1990 (Suwa Seriya Ambulance)" ;
+    nb:hoursOfOperation "24/7, free and confidential" ;
+    nb:isSimulated false ;
+    nb:resourceTitle "Sri Lanka NIMH National Mental Health Helpline (1926)" ;
+    nb:sourceDocument "Verified Public Helpline" .
+
+nb:Help_UK_Samaritans a nb:EmergencyHelpline ;
+    nb:contactInfo "Call 116 123 | Emergency: 999" ;
+    nb:hoursOfOperation "24/7, free and confidential" ;
+    nb:isSimulated false ;
+    nb:resourceTitle "UK Samaritans (116 123)" ;
+    nb:sourceDocument "Verified Public Helpline" .
+
+nb:Help_US_988 a nb:EmergencyHelpline ;
+    nb:contactInfo "Call or text 988 | Emergency: 911" ;
+    nb:hoursOfOperation "24/7, free and confidential" ;
+    nb:isSimulated false ;
+    nb:resourceTitle "US & Canada 988 Suicide & Crisis Lifeline" ;
+    nb:sourceDocument "Verified Public Helpline" .
+
+nb:Res_ExamWorkshop a nb:SupportResource ;
+    nb:description "Weekly 75-min psychoeducational workshops in Weeks 9-14 (Room W112 and Zoom)." ;
+    nb:documentedIn nb:Doc_ExamStress ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Exam Confidence & Anxiety Workshops" ;
+    nb:sourceDocument "NB-EXAM-002" .
+
+nb:Res_GlobalCafe a nb:SupportResource ;
+    nb:description "Weekly social drop-in on Thursdays 16:00-17:30 in Heron Hub Atrium." ;
+    nb:documentedIn nb:Doc_InternationalFAQ ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Global Cafe International Drop-In" ;
+    nb:sourceDocument "NB-INTL-010" .
+
+nb:Res_LaptopLoan a nb:SupportResource ;
+    nb:description "Full-year laptop borrowing via Library Technology Desk (techloan@northbridge.example, simulated)." ;
+    nb:documentedIn nb:Doc_FinancialAid ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Library Laptop Loan Scheme" ;
+    nb:sourceDocument "NB-FIN-005" .
+
+nb:Res_RevisionClinic a nb:SupportResource ;
+    nb:description "Drop-in 20-min clinics Tue & Thu 13:00-15:30 at Room B204 to plan countdown revision timetables." ;
+    nb:documentedIn nb:Doc_ExamStress ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Revision Triage Time-Management Clinic" ;
+    nb:sourceDocument "NB-EXAM-002" .
+
+nb:ServiceInquiryConcern a owl:Class ;
+    rdfs:label "ServiceInquiryConcern"@en ;
+    rdfs:comment "Questions seeking information about university support offices or procedures."@en ;
+    rdfs:subClassOf nb:StudentConcern .
+
+nb:Svc_AIO a nb:ReferralService ;
+    nb:contactInfo "Room W118, Heron Student Hub | inclusion@northbridge.example (simulated)" ;
+    nb:description "Creates Individual Support Plans, 25% extra exam time, separate exam rooms, and SpLD screenings." ;
+    nb:documentedIn nb:Doc_Accessibility ;
+    nb:eligibility "Students with disabilities, chronic conditions, or neurodivergence" ;
+    nb:hoursOfOperation "Mon-Fri 09:00-17:00" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Accessibility & Inclusion Office (AIO)" ;
+    nb:sourceDocument "NB-ACC-007" .
+
+nb:Svc_CampusSecurity a nb:ReferralService ;
+    nb:contactInfo "Internal ext. 9999 | security@northbridge.example (simulated)" ;
+    nb:description "Mental-health first aid response and safe escort to urgent medical care on campus." ;
+    nb:documentedIn nb:Doc_CrisisProtocol ;
+    nb:eligibility "Anyone on or near Northbridge University campus" ;
+    nb:hoursOfOperation "24 hours / 7 days a week" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Campus Security Control Room (24/7)" ;
+    nb:sourceDocument "NB-CRISIS-008" .
+
+nb:Svc_FinSupport a nb:ReferralService ;
+    nb:contactInfo "Room A102, Registry Building | finance-support@northbridge.example (simulated)" ;
+    nb:description "Administers Hardship Fund (£150-£1,500), £250 emergency loans, £40 meal vouchers, and budgeting clinics." ;
+    nb:documentedIn nb:Doc_FinancialAid ;
+    nb:eligibility "Enrolled undergraduates (home & international for unexpected hardship)" ;
+    nb:hoursOfOperation "Mon-Fri 09:30-16:00" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Student Financial Support Office" ;
+    nb:sourceDocument "NB-FIN-005" .
+
+nb:Svc_ISAO a nb:ReferralService ;
+    nb:contactInfo "Room A206, Registry Building | international@northbridge.example (simulated)" ;
+    nb:description "Arrival orientation, bank letters, cultural transition workshops, and student-visa compliance signposting." ;
+    nb:documentedIn nb:Doc_InternationalFAQ ;
+    nb:eligibility "International undergraduate students" ;
+    nb:hoursOfOperation "Mon-Fri 09:30-16:30" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "International Student Advisory Office (ISAO)" ;
+    nb:sourceDocument "NB-INTL-010" .
+
+nb:Svc_MitigationsPanel a nb:ReferralService ;
+    nb:contactInfo "Room A110, Registry Building | ec-panel@northbridge.example (simulated)" ;
+    nb:description "Processes formal EC claims for coursework extensions or uncapped exam deferrals." ;
+    nb:documentedIn nb:Doc_Extenuating ;
+    nb:eligibility "All undergraduate students facing serious unforeseen events" ;
+    nb:hoursOfOperation "Mon-Fri 09:00-16:30; claims due within 7 days after affected deadline" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Registry Extenuating Circumstances Team" ;
+    nb:sourceDocument "NB-EXT-006" .
+
+nb:Svc_ResLife a nb:ReferralService ;
+    nb:contactInfo "Hall reception / housing@northbridge.example (simulated)" ;
+    nb:description "Flatmate mediation, noise disputes, adjustment check-ins, and accommodation escalation." ;
+    nb:documentedIn nb:Doc_Wellbeing ;
+    nb:eligibility "Students living in university halls of residence" ;
+    nb:hoursOfOperation "On-call evenings and weekends in halls" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Residential Life & Resident Advisors" ;
+    nb:sourceDocument "NB-WELL-003" .
+
+nb:AssessmentConcern a owl:Class ;
+    rdfs:label "AssessmentConcern"@en ;
+    rdfs:comment "Concerns involving exams, deadlines, extensions, or extenuating circumstances."@en ;
+    rdfs:subClassOf nb:AcademicConcern .
+
+nb:Concern_InternationalTransition a nb:AdjustmentConcern ;
+    nb:applicableConcern "International Student Support" ;
+    nb:clarifyingQuestion "Is your question about settling in/cultural support, Academic English workshops, or visa compliance documentation?" ;
+    nb:queryExpansionTerms "ISAO Room A206 Global Cafe Academic English ASLEC visa compliance solicitor disclaimer" ;
+    nb:recommendsResource nb:Res_GlobalCafe,
+        nb:Res_PeerMentoring ;
+    nb:relatedTo nb:Concern_FinancialHardship,
+        nb:Concern_Homesickness ;
+    nb:requiresReferral nb:Svc_ASLEC,
+        nb:Svc_ISAO ;
+    nb:resourceTitle "International Student Visa, Culture Shock & Language Support" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_InternationalFAQ,
+        nb:Doc_Wellbeing ;
+    nb:triggerKeywords "international student,visa,visa refusal,culture shock,bank letter,academic english,language barrier,working hours visa,immigration,overseas student,global cafe,interpreter,legal representation" ;
+    nb:urgencyNote "Clearly note that complex legal immigration appeals require a regulated solicitor, not a chatbot." .
+
+nb:Concern_TimeManagement a nb:AssessmentConcern ;
+    nb:applicableConcern "Exam Stress & Time Management" ;
+    nb:clarifyingQuestion "How many deadlines are overlapping, and how soon is the earliest one?" ;
+    nb:queryExpansionTerms "Revision Triage clinic Room B204 task decomposition Pomodoro extended library hours" ;
+    nb:recommendsResource nb:Res_PomodoroBreathing,
+        nb:Res_RevisionClinic ;
+    nb:relatedTo nb:Concern_ExamAnxiety,
+        nb:Concern_StudySkills ;
+    nb:requiresReferral nb:Svc_ASLEC ;
+    nb:resourceTitle "Time Management, Procrastination & Deadline Overload" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_AcademicSkills,
+        nb:Doc_ExamStress ;
+    nb:triggerKeywords "time management,procrastinat,multiple deadlines,deadline overload,too many assignments,cramming,perfectionism,timetable,schedule revision,revision scheduling,behind schedule,overlapping deadlines" ;
+    nb:urgencyNote "Provide practical triage tips plus drop-in clinic hours." .
+
+nb:Doc_Accessibility a nb:GuidanceDocument ;
+    nb:applicableConcern "Accessibility & Inclusion" ;
+    nb:description "Individual Support Plans, 25% extra exam time, separate rooms, and SpLD/dyslexia screening." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Accessibility, Disability Support and Reasonable Adjustments" ;
+    nb:sourceDocument "NB-ACC-007" ;
+    nb:sourceFile "07_accessibility_reasonable_adjustments.md" .
+
+nb:Doc_CrisisProtocol a nb:GuidanceDocument ;
+    nb:applicableConcern "Crisis & Safety Escalation" ;
+    nb:description "Immediate escalation rules and verified 24/7 crisis helplines for self-harm, suicide, or danger." ;
+    nb:isSimulated false ;
+    nb:resourceTitle "Crisis Escalation and Immediate Safety Support Protocol" ;
+    nb:sourceDocument "NB-CRISIS-008" ;
+    nb:sourceFile "08_crisis_escalation_safety_protocol.md" .
+
+nb:Doc_PeerBelonging a nb:GuidanceDocument ;
+    nb:applicableConcern "Adjustment & Community" ;
+    nb:description "First-year peer mentoring, 140+ student societies, Give It a Go weeks, and commuter common room." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Peer Mentoring, Student Societies and Belonging Guide" ;
+    nb:sourceDocument "NB-PEER-009" ;
+    nb:sourceFile "09_peer_mentoring_societies_belonging.md" .
+
+nb:GeneralTechnique a owl:Class ;
+    rdfs:label "GeneralTechnique"@en ;
+    rdfs:comment "A non-institutional, evidence-based self-help strategy clearly separated from university policy."@en ;
+    rdfs:subClassOf nb:SupportResource .
+
+nb:Res_PASS a nb:SupportResource ;
+    nb:description "Drop-in weekly 60-min collaborative workshops for first- and second-year high-challenge modules." ;
+    nb:documentedIn nb:Doc_AcademicSkills ;
+    nb:isSimulated true ;
+    nb:resourceTitle "PASS Subject-Specific Peer Tutoring" ;
+    nb:sourceDocument "NB-ACAD-001" .
+
+nb:Res_PeerMentoring a nb:SupportResource ;
+    nb:description "Matches new undergraduates with trained Year 2/3 mentors for bi-weekly informal check-ins." ;
+    nb:documentedIn nb:Doc_PeerBelonging ;
+    nb:isSimulated true ;
+    nb:resourceTitle "First-Year Buddy & Peer Mentoring Scheme" ;
+    nb:sourceDocument "NB-PEER-009" .
+
+nb:Res_PomodoroBreathing a nb:GeneralTechnique ;
+    nb:description "General guidance: 25/5 min focused intervals paired with 4-4-4-4 breathing to lower acute exam arousal." ;
+    nb:isSimulated false ;
+    nb:resourceTitle "Pomodoro Pacing & Box Breathing (4-4-4-4)" ;
+    nb:sourceDocument "General Evidence-Based Wellbeing Practice" .
+
+nb:Res_SpacedRecall a nb:GeneralTechnique ;
+    nb:description "General guidance: review material at 1/3/7/14-day intervals and self-test closed-book instead of re-reading." ;
+    nb:isSimulated false ;
+    nb:resourceTitle "Spaced Repetition & Active Recall" ;
+    nb:sourceDocument "General Evidence-Based Study Practice" .
+
+nb:Student a owl:Class ;
+    rdfs:label "Student"@en ;
+    rdfs:comment "An undergraduate student seeking informational or preliminary support."@en .
+
+nb:AcademicConcern a owl:Class ;
+    rdfs:label "AcademicConcern"@en ;
+    rdfs:comment "Concerns involving coursework, study skills, progression, or learning difficulties."@en ;
+    rdfs:subClassOf nb:StudentConcern .
+
+nb:AdjustmentConcern a owl:Class ;
+    rdfs:label "AdjustmentConcern"@en ;
+    rdfs:comment "Concerns involving university transition, homesickness, culture shock, or roommate life."@en ;
+    rdfs:subClassOf nb:WellbeingConcern .
+
+nb:Concern_FailingModule a nb:AcademicConcern ;
+    nb:applicableConcern "Academic Support" ;
+    nb:clarifyingQuestion "Are you struggling mainly with understanding the module material, keeping up with deadlines, or recovering from a missed/failed assessment?" ;
+    nb:queryExpansionTerms "Academic Recovery Plan ASLEC tutoring PASS Personal Academic Tutor resit" ;
+    nb:recommendsResource nb:Res_PASS,
+        nb:Res_SpacedRecall ;
+    nb:relatedTo nb:Concern_DeadlineExtension,
+        nb:Concern_StudySkills ;
+    nb:requiresReferral nb:Svc_ASLEC,
+        nb:Svc_PAT ;
+    nb:resourceTitle "Failing a Module or Falling Behind in Coursework" ;
+    nb:riskLevel "moderate" ;
+    nb:supportedBy nb:Doc_AcademicSkills,
+        nb:Doc_CounsellingDir ;
+    nb:triggerKeywords "failing,fail,failed,fail module,behind on coursework,falling behind,behind in lectures,low grade,below 40,struggling academically,retake,resit,failed assessment,struggling with lectures" ;
+    nb:urgencyNote "Recommend early booking with ASLEC and PAT; check Extenuating Circumstances if caused by illness or crisis." .
+
+nb:Concern_Homesickness a nb:AdjustmentConcern ;
+    nb:applicableConcern "Adjustment & Wellbeing" ;
+    nb:clarifyingQuestion "Have you recently started university or moved into new accommodation, and are you looking for social groups or a confidential chat?" ;
+    nb:queryExpansionTerms "Wellbeing Check-In Room W005 Peer Mentoring societies Give It a Go mindfulness walk" ;
+    nb:recommendsResource nb:Res_PeerMentoring ;
+    nb:relatedTo nb:Concern_InternationalTransition,
+        nb:Concern_PersistentDistress ;
+    nb:requiresReferral nb:Svc_WellbeingAdvisor ;
+    nb:resourceTitle "Homesickness, Loneliness & University Transition" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_PeerBelonging,
+        nb:Doc_Wellbeing ;
+    nb:triggerKeywords "homesick,homesickness,lonely,loneliness,no friends,isolated,imposter syndrome,hard to adjust,fitting in,miss my family,first year struggle,don't belong,social anxiety campus,making friends" ;
+    nb:urgencyNote "Provide empathetic normalising support plus peer belonging and Wellbeing Check-In options." .
+
+nb:Concern_StudySkills a nb:AcademicConcern ;
+    nb:applicableConcern "Academic Support" ;
+    nb:clarifyingQuestion "Which part of studying would you like help with first—essay writing/referencing, structuring a weekly study plan, or mastering a specific subject?" ;
+    nb:queryExpansionTerms "ASLEC learning skills tutorial Room B204 active recall spaced repetition" ;
+    nb:recommendsResource nb:Res_PASS,
+        nb:Res_SpacedRecall ;
+    nb:relatedTo nb:Concern_FailingModule,
+        nb:Concern_TimeManagement ;
+    nb:requiresReferral nb:Svc_ASLEC ;
+    nb:resourceTitle "Study Planning, Writing & Academic Skills" ;
+    nb:riskLevel "low" ;
+    nb:supportedBy nb:Doc_AcademicSkills ;
+    nb:triggerKeywords "study plan,essay,essay writing,referencing,harvard,ieee,note taking,academic writing,revision plan,how to study,concentrate on studying,plagiarism,critical analysis" ;
+    nb:urgencyNote "Offer institutional ASLEC workshops alongside clearly labelled general study techniques." .
+
+nb:Doc_Extenuating a nb:GuidanceDocument ;
+    nb:applicableConcern "Academic Policy & Extensions" ;
+    nb:description "72-hour self-certified extensions and formal Extenuating Circumstances claims for serious events." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Extenuating Circumstances and Deadline Extensions Policy" ;
+    nb:sourceDocument "NB-EXT-006" ;
+    nb:sourceFile "06_extenuating_circumstances_extensions.md" .
+
+nb:Doc_FinancialAid a nb:GuidanceDocument ;
+    nb:applicableConcern "Financial Support" ;
+    nb:description "Hardship grants (£150-£1,500), £250 emergency loans, meal vouchers, laptop loans, and budgeting advice." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Financial Hardship, Bursaries and Emergency Aid Policy" ;
+    nb:sourceDocument "NB-FIN-005" ;
+    nb:sourceFile "05_financial_hardship_emergency_aid.md" .
+
+nb:Doc_InternationalFAQ a nb:GuidanceDocument ;
+    nb:applicableConcern "International Student Support" ;
+    nb:description "ISAO services, Academic English support, Global Cafe, visa signposting, and hardship eligibility." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "International Student Support and Transition FAQ" ;
+    nb:sourceDocument "NB-INTL-010" ;
+    nb:sourceFile "10_international_student_support_faq.md" .
+
+nb:Svc_PAT a nb:ReferralService ;
+    nb:contactInfo "Contact details listed on Student Portal home dashboard (simulated)" ;
+    nb:description "First academic point of contact for module selection, Academic Recovery Plans, and progression." ;
+    nb:documentedIn nb:Doc_CounsellingDir ;
+    nb:eligibility "Assigned automatically to every enrolled undergraduate" ;
+    nb:hoursOfOperation "Minimum 2 scheduled check-ins/semester plus weekly office hours" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Personal Academic Tutor (PAT)" ;
+    nb:sourceDocument "NB-COUN-004" .
+
+nb:Svc_SUAdvice a nb:ReferralService ;
+    nb:contactInfo "Room SU108, Students' Union Building | advice@northbridge-su.example (simulated)" ;
+    nb:description "Free impartial review of EC statements, academic appeals, housing contracts, and misconduct panels." ;
+    nb:documentedIn nb:Doc_CounsellingDir ;
+    nb:eligibility "All enrolled students (independent from university management)" ;
+    nb:hoursOfOperation "Mon-Fri 10:00-16:00" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Students' Union Advice & Advocacy Centre" ;
+    nb:sourceDocument "NB-COUN-004" .
+
+nb:Concern_DeadlineExtension a nb:AssessmentConcern ;
+    nb:applicableConcern "Academic Policy & Extensions" ;
+    nb:clarifyingQuestion "Is this request for a written coursework deadline or an in-person exam, and has the original deadline already passed?" ;
+    nb:queryExpansionTerms "72-hour self-certified extension formal Extenuating Circumstances Registry ec-panel uncapped deferral" ;
+    nb:relatedTo nb:Concern_ExamAnxiety,
+        nb:Concern_FailingModule ;
+    nb:requiresReferral nb:Svc_MitigationsPanel,
+        nb:Svc_PAT,
+        nb:Svc_SUAdvice ;
+    nb:resourceTitle "Coursework Extensions & Extenuating Circumstances" ;
+    nb:riskLevel "moderate" ;
+    nb:supportedBy nb:Doc_CounsellingDir,
+        nb:Doc_Extenuating ;
+    nb:triggerKeywords "extension,deadline extension,miss deadline,missed deadline,missed exam,extenuating circumstances,ec claim,defer exam,deferral,self-certified,72 hour,sick,illness,flu,bereavement,hospitalis,hospitaliz,family emergency,cannot submit on time,coursework submission" ;
+    nb:urgencyNote "Highlight submission deadlines (before deadline for 72-hour self-cert; within 7 days after for formal EC)." .
+
+nb:Doc_ExamStress a nb:GuidanceDocument ;
+    nb:applicableConcern "Exam Stress & Time Management" ;
+    nb:description "Covers exam anxiety workshops, quiet revision zones, time-management clinics, and deferral pointers." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Examination Stress and Time Management Handbook" ;
+    nb:sourceDocument "NB-EXAM-002" ;
+    nb:sourceFile "02_exam_stress_time_management.md" .
+
+nb:Svc_ASLEC a nb:ReferralService ;
+    nb:contactInfo "Room B204, Faraday Learning Commons | skills@northbridge.example (simulated)" ;
+    nb:description "45-min 1-to-1 coaching on essays, referencing, maths, and personalised semester study plans." ;
+    nb:documentedIn nb:Doc_AcademicSkills ;
+    nb:eligibility "All enrolled undergraduate students (Foundation-Year 3/4)" ;
+    nb:hoursOfOperation "Mon-Fri 09:00-17:00 (online until 19:00 Weeks 8-12)" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Academic Skills & Learning Enhancement Centre (ASLEC)" ;
+    nb:sourceDocument "NB-ACAD-001" .
+
+nb:WellbeingConcern a owl:Class ;
+    rdfs:label "WellbeingConcern"@en ;
+    rdfs:comment "Concerns involving stress, anxiety, mood, adjustment, sleep, or social belonging."@en ;
+    rdfs:subClassOf nb:StudentConcern .
+
+nb:Concern_PersistentDistress a nb:WellbeingConcern ;
+    nb:applicableConcern "Support Services Directory" ;
+    nb:clarifyingQuestion "Are you looking for confidential counselling options on campus, or are you feeling unsafe right now?" ;
+    nb:queryExpansionTerms "University Counselling Services UCS triage 6 free sessions urgent duty slot Room W210 confidential" ;
+    nb:relatedTo nb:Concern_CrisisSelfHarm,
+        nb:Concern_ExamAnxiety ;
+    nb:requiresReferral nb:Svc_UCS,
+        nb:Svc_WellbeingAdvisor ;
+    nb:resourceTitle "Persistent Low Mood, Depression Symptoms or Grief" ;
+    nb:riskLevel "high" ;
+    nb:supportedBy nb:Doc_CounsellingDir,
+        nb:Doc_Wellbeing ;
+    nb:triggerKeywords "depressed,depression,hopeless,grief,bereavement,crying every day,burnout,cannot get out of bed,persistent sadness,lost a family member,trauma,low mood,exhausted emotionally,severe anxiety" ;
+    nb:urgencyNote "Prioritise professional human counselling referral (UCS); do NOT diagnose clinical conditions." .
+
+nb:Doc_AcademicSkills a nb:GuidanceDocument ;
+    nb:applicableConcern "Academic Support" ;
+    nb:description "Covers 1-to-1 learning skills tutorials, PASS peer tutoring, and Academic Recovery Plans." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Academic Difficulties and Study Planning Guide" ;
+    nb:sourceDocument "NB-ACAD-001" ;
+    nb:sourceFile "01_academic_difficulties_study_planning.md" .
+
+nb:EmergencyHelpline a owl:Class ;
+    rdfs:label "EmergencyHelpline"@en ;
+    rdfs:comment "A verified 24/7 external or campus urgent crisis helpline."@en ;
+    rdfs:subClassOf nb:ReferralService .
+
+nb:Svc_UCS a nb:ReferralService ;
+    nb:contactInfo "Room W210, Heron Student Hub | counselling@northbridge.example | ext. 4200 (simulated)" ;
+    nb:description "Up to 6 free confidential sessions per academic year with qualified counsellors after 30-min triage." ;
+    nb:documentedIn nb:Doc_CounsellingDir ;
+    nb:eligibility "All enrolled undergraduate students" ;
+    nb:hoursOfOperation "Mon-Fri 09:00-17:00; urgent duty slots daily 11:00 & 15:00" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "University Counselling Services (UCS)" ;
+    nb:sourceDocument "NB-COUN-004" .
+
+nb:Svc_WellbeingAdvisor a nb:ReferralService ;
+    nb:contactInfo "Room W005, Heron Student Hub | wellbeing@northbridge.example (simulated)" ;
+    nb:description "Non-clinical 30-minute conversations for homesickness, loneliness, stress, and daily life balance." ;
+    nb:documentedIn nb:Doc_Wellbeing ;
+    nb:eligibility "All undergraduate students" ;
+    nb:hoursOfOperation "Drop-in Mon/Wed/Fri 10:00-13:00; booked Mon-Fri 09:00-16:30" ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Student Wellbeing Check-In Service" ;
+    nb:sourceDocument "NB-WELL-003" .
+
+nb:Concern_ExamAnxiety a nb:WellbeingConcern ;
+    nb:applicableConcern "Exam Stress & Time Management" ;
+    nb:clarifyingQuestion "Is this stress affecting your revision focus right now, or are you experiencing severe physical panic or insomnia that could prevent you from sitting the exam?" ;
+    nb:queryExpansionTerms "Exam Confidence workshop quiet revision zone Room W112 Pomodoro box breathing Counselling" ;
+    nb:recommendsResource nb:Res_ExamWorkshop,
+        nb:Res_PomodoroBreathing ;
+    nb:relatedTo nb:Concern_DeadlineExtension,
+        nb:Concern_PersistentDistress,
+        nb:Concern_TimeManagement ;
+    nb:requiresReferral nb:Svc_UCS,
+        nb:Svc_WellbeingAdvisor ;
+    nb:resourceTitle "Examination Stress, Anxiety & Panic" ;
+    nb:riskLevel "moderate" ;
+    nb:supportedBy nb:Doc_CounsellingDir,
+        nb:Doc_ExamStress ;
+    nb:triggerKeywords "exam stress,exam anxiety,panic before exam,overwhelmed by exams,terrified of exams,finals stress,cannot sleep before exam,blank out in exam,test anxiety,nervous about exam,midterm stress,exam,panic,panick,cannot sleep,sleep during revision,finals,midterm" ;
+    nb:urgencyNote "Offer workshops and general grounding techniques; escalate to UCS if sustained insomnia or panic attacks occur." .
+
+nb:Doc_Wellbeing a nb:GuidanceDocument ;
+    nb:applicableConcern "Adjustment & Wellbeing" ;
+    nb:description "Covers wellbeing check-ins, flatmate mediation, homesickness, and imposter syndrome guidance." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "University Adjustment and General Student Wellbeing Guide" ;
+    nb:sourceDocument "NB-WELL-003" ;
+    nb:sourceFile "03_university_adjustment_wellbeing.md" .
+
+nb:SupportResource a owl:Class ;
+    rdfs:label "SupportResource"@en ;
+    rdfs:comment "Any actionable support mechanism, programme, workshop, tool, or advice channel."@en .
+
+nb:Doc_CounsellingDir a nb:GuidanceDocument ;
+    nb:applicableConcern "Support Services Directory" ;
+    nb:description "Official referral pathways, waiting times, confidentiality, and contacts for UCS, PAT, and SU Advice." ;
+    nb:isSimulated true ;
+    nb:resourceTitle "Counselling, Academic Advising and Student Support Services Directory" ;
+    nb:sourceDocument "NB-COUN-004" ;
+    nb:sourceFile "04_counselling_advising_services.md" .
+
+nb:GuidanceDocument a owl:Class ;
+    rdfs:label "GuidanceDocument"@en ;
+    rdfs:comment "An approved institutional guidance document indexed in the RAG knowledge base."@en .
+
+nb:ReferralService a owl:Class ;
+    rdfs:label "ReferralService"@en ;
+    rdfs:comment "A qualified human service or office capable of formal intervention or clinical care."@en ;
+    rdfs:subClassOf nb:SupportResource .
+
+nb:StudentConcern a owl:Class ;
+    rdfs:label "StudentConcern"@en ;
+    rdfs:comment "Root class representing any concern raised by an undergraduate student."@en .
+
